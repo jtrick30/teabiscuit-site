@@ -2,6 +2,9 @@
 
 One line per live change.
 
+## 2026-12-01
+- No change to the live page. New brand/ folder: banners (mark with teabiscuit.ai, with the name and header line, and with the tagline; three backgrounds; SVG and PNG), a large PNG of the mark, and a README with the colours, fonts and rules. Requested by Jason 2026-12-01.
+
 ## 2026-11-13
 - No change to the live page. Added qr-showcase.png, the QR code for the showcase slides (opens teabiscuit.ai/?utm_source=showcase). Requested by Jason 2026-11-13.
 - Anonymous visit counter added: one record per browser per day in the teabiscuit-app database (new or returning, link tag, referring site). No name, email or IP address stored. Privacy note updated. Approved by Jason 2026-11-13.
