@@ -95,9 +95,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--toast); outline
 .hello { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: 22px; line-height: 1.15; }
 .when { color: var(--grey); font-size: 13px; }
 .grow { flex: 1; display: grid; place-items: center; width: 100%; }
-.rec { position: relative; width: 128px; height: 128px; border-radius: 50%; border: 6px solid #fff; background: var(--rec); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--rec), 0 12px 24px rgba(200,69,47,.38); font: inherit; padding: 0; }
+.rec { position: relative; width: 128px; height: 128px; border-radius: 50%; border: 6px solid #fff; background: var(--green); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--green), 0 12px 24px rgba(46,107,58,.38); font: inherit; padding: 0; }
 .rec svg { width: 52px; height: 52px; }
-.rec::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 3px solid var(--rec); opacity: 0; }
+.rec::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 3px solid var(--green); opacity: 0; }
 .big { font-weight: 700; font-size: 17px; }
 .small { font-size: 12.5px; color: var(--grey); }
 .livedot { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--rec); }
@@ -261,7 +261,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   <div class="lead">
     <div>
       <h1>The doctor's plan done, with time for tea.</h1>
-      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the red button.</span></p>
+      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
     </div>
     <a href="#plan" data-go="plan">See the plan ↓</a>
   </div>
@@ -446,7 +446,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   }
   window.addEventListener('resize', fit); fit();
 
-  // record screen: the red button fades to the finished plan
+  // record screen: the green button fades to the finished plan
   var ph = document.querySelector('.phone1');
   ph.querySelector('[data-rec]').addEventListener('click', function () { ph.setAttribute('data-state', '3'); });
   ph.querySelector('[data-again]').addEventListener('click', function () { ph.setAttribute('data-state', '1'); });
