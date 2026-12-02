@@ -12,6 +12,8 @@ The round mark: a teacup seen from above with a biscuit on the saucer, on a teal
 | `../favicon-512.png`, `../favicon-192.png`, `../apple-touch-icon.png` | Fixed sizes used by the site |
 | `teabiscuit-mark-2048.png` | Large PNG for tools that do not accept SVG |
 
+On a Teal-deep header, the website draws the mark with its outer circle in Teal-deep (#17443F) instead of Teal, so the mark does not show a ring on the bar (`build/make.py`). Everywhere else, use the files unchanged.
+
 Retired: the scalloped biscuit with two teacups (Oct 17, 2026). Do not use it.
 
 ## Banners
@@ -40,9 +42,9 @@ Each banner comes in three backgrounds (`cream`, `teal`, `transparent`), as SVG 
 | Teal-deep | #17443F | Solid header, dark card |
 | Warm Grey | #6B5B4E | Secondary text |
 | Toast | #D9A441 | Accent |
-| Done Green | #2E6B3A | "Done" status |
+| Done Green | #2E6B3A | "Done" status, and the record button before it is pressed |
 | Needs Attention | #B5462E | "Stuck" or "waiting too long" status |
-| Record red | #C8452F | The record button only |
+| Record red | #C8452F | Recording in progress only: the live dot and the stop button |
 
 ## Fonts
 
@@ -56,6 +58,7 @@ Both are on Google Fonts.
 ## Rules
 
 - "Tea Biscuit" in prose and in the wordmark; "teabiscuit.ai" for the domain.
+- Audience order: caregiver organizations first, then families. Exception: the website leads with families for now (Jason, Dec 2, 2026).
 - One Teal action on each screen.
 - Status is never shown by colour alone: always a word and an icon.
 - Photo-led layouts with a real product screen. No outlined icons, drawn faces or drawn hands.

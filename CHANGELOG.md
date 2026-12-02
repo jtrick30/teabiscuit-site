@@ -2,6 +2,9 @@
 
 One line per live change.
 
+## 2026-12-02
+- Brand wording on the live page: status line is now "a working prototype, the website is live and the waiting list is open"; page description uses the category line; footer says "Built by a family physician in Ottawa" (name and MD removed while the regulator question is open). build/make.py now also carries the green record button from PR #2, so a rebuild keeps it. Brand README notes the website's families-first order, the record button rule (green before it is pressed, Record red while recording) and the Teal-deep mark on the header. Requested by Jason 2026-12-02.
+
 ## 2026-12-01
 - No change to the live page. New brand/ folder: banners (mark with teabiscuit.ai, with the name and header line, and with the tagline; three backgrounds; SVG and PNG), a large PNG of the mark, and a README with the colours, fonts and rules. Requested by Jason 2026-12-01.
 
