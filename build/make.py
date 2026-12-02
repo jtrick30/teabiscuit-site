@@ -9,7 +9,7 @@ MARK=f'<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">{inner}</svg>'
 KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBob3BpenRucG9ieXdqbWlmd3FnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzNTI2MjIsImV4cCI6MjEwOTkyODYyMn0.EGSRwde-prckfG4Zct608EocCTHv1jP3a97DDc41-LQ"
 
 HEAD_SITE='''<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Tea Biscuit turns each doctor visit into a clear plan families can finish. Built by a family physician in Ottawa.">
+<meta name="description" content="Tea Biscuit is an app that gets the doctor's plan done. Built by a family physician in Ottawa.">
 <meta property="og:title" content="Tea Biscuit">
 <meta property="og:description" content="The doctor's plan done, with time for tea.">
 <meta property="og:image" content="https://teabiscuit.ai/images/visit.jpg">
@@ -137,9 +137,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--toast); outline
 .hello { font-family: var(--display); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: 22px; line-height: 1.15; }
 .when { color: var(--grey); font-size: 13px; }
 .grow { flex: 1; display: grid; place-items: center; width: 100%; }
-.rec { position: relative; width: 128px; height: 128px; border-radius: 50%; border: 6px solid #fff; background: var(--rec); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--rec), 0 12px 24px rgba(200,69,47,.38); font: inherit; padding: 0; }
+.rec { position: relative; width: 128px; height: 128px; border-radius: 50%; border: 6px solid #fff; background: var(--green); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--green), 0 12px 24px rgba(46,107,58,.38); font: inherit; padding: 0; }
 .rec svg { width: 52px; height: 52px; }
-.rec::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 3px solid var(--rec); opacity: 0; }
+.rec::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 3px solid var(--green); opacity: 0; }
 .big { font-weight: 700; font-size: 17px; }
 .small { font-size: 12.5px; color: var(--grey); }
 .livedot { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--rec); }
@@ -303,7 +303,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   <div class="lead">
     <div>
       <h1>The doctor's plan done, with time for tea.</h1>
-      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the red button.</span></p>
+      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
     </div>
     <a href="#plan" data-go="plan">See the plan ↓</a>
   </div>
@@ -398,8 +398,8 @@ button.send[disabled] { opacity: .6; cursor: default; }
     <article class="card dark join" id="organizations" data-slot data-role="organization"></article>
 
     <footer class="card foot">
-      <span>Tea Biscuit is opening to its first families and organizations soon. It does not give medical advice and does not replace your doctor. The people and details shown are examples.</span>
-      <span>Ottawa, Ontario. A project by <a href="https://piezoelectric.ai/">Jason Trickovic, MD</a>. Contact: <a href="mailto:jason@teabiscuit.ai">jason@teabiscuit.ai</a></span>
+      <span>Tea Biscuit is a working prototype, the website is live and the waiting list is open. It does not give medical advice and does not replace your doctor. The people and details shown are examples.</span>
+      <span>Built by a family physician in Ottawa. Contact: <a href="mailto:jason@teabiscuit.ai">jason@teabiscuit.ai</a></span>
     </footer>
   </div>
 </section>
@@ -472,7 +472,7 @@ __VISIT__
   }
   window.addEventListener('resize', fit); fit();
 
-  // record screen: the red button fades to the finished plan
+  // record screen: the green button fades to the finished plan
   var ph = document.querySelector('.phone1');
   ph.querySelector('[data-rec]').addEventListener('click', function () { ph.setAttribute('data-state', '3'); });
   ph.querySelector('[data-again]').addEventListener('click', function () { ph.setAttribute('data-state', '1'); });
