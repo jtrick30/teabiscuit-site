@@ -1,0 +1,5 @@
+/* Fonts served with the site, not from Google (review F31, Dec 12). Latin subset, SIL OFL 1.1. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400; font-display: swap; src: url("./atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 600; font-display: swap; src: url("./atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 700; font-display: swap; src: url("./atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-stretch: 100%; font-display: swap; src: url("./fraunces-latin-full-normal.woff2") format("woff2-variations"), url("./fraunces-latin-full-normal.woff2") format("woff2"); }

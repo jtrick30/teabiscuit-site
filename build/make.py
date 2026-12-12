@@ -59,9 +59,8 @@ PAGE=r'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 __HEAD__
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&display=swap">
+<link rel="preload" href="__FONTS__/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="__FONTS__/fonts.css">
 <style>
 /* Layout: two full-screen photo chapters. 1 "The visit": the photo, the brand bar, and a working record screen on the phone. 2 "The plan": the kitchen photo stays still while a column of text cards scrolls over it. Single look by choice (brand: dark mode later). */
 :root {
@@ -108,6 +107,10 @@ h1, h2 { font-family: var(--display); font-variation-settings: "SOFT" 100; font-
   .chapters a.org { background: rgba(18,48,45,.5); }
 }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--toast); outline-offset: 3px; }
+/* Usability review F25 (Dec 12): a skip link for keyboard and screen reader users. */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #FBF6EC; color: #17443F; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
 
 /* photo scenes: the photo always covers the screen; the live phone screen is placed in % of the photo, so it stays lined up */
 .scene { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #2A211B; }
@@ -122,7 +125,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--toast); outline
   #visit .lead .sub { display: none; }
   #visit .lead h1 { font-size: clamp(24px, 6.6vw, 36px); }
   #visit .lead { bottom: 12px; }
-  .above { font-size: 11px !important; }
+  .above { font-size: 12px !important; }
   #plan .cover { --fx: 49.7%; --fy: 42%; width: calc(100svh * var(--r) * 1.3); height: calc(100svh * 1.3); }
 }
 .live { position: absolute; overflow: hidden; background: #F7F0E1; }
@@ -189,7 +192,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--toast); outline
 .lead .sub { font-size: 18px; line-height: 1.45; max-width: 31em; margin: 10px 0 0; color: var(--mist); }
 .lead .try { color: var(--biscuit); font-weight: 600; white-space: nowrap; }
 .forwho { position: absolute; z-index: 3; left: 51.34%; top: 23.85%; transform: translate(-50%, calc(-100% - 14px)); margin: 0; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cream); background: rgba(18,48,45,.84); padding: 7px 16px; border-radius: 999px; }
-.above { position: absolute; z-index: 2; left: 49.7%; top: 16.6%; transform: translate(-50%, calc(-100% - 7px)); margin: 0; white-space: nowrap; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: rgba(251,246,236,.82); text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+.above { position: absolute; z-index: 2; left: 49.7%; top: 16.6%; transform: translate(-50%, calc(-100% - 7px)); margin: 0; white-space: nowrap; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #FBF6EC; text-shadow: 0 1px 6px rgba(0,0,0,.55); background: rgba(23,68,63,.78); padding: 3px 10px; border-radius: 999px; } /* F30: solid backing behind the caption on the photo */
 #visit .above { left: 51.34%; top: 22.5%; }
 .whose { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
 .lead a { pointer-events: auto; color: var(--cream); font-weight: 600; text-decoration: none; border: 2px solid rgba(251,246,236,.6); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
@@ -261,6 +264,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main content</a>
 
 <header class="bar">
   <a class="brand" href="#visit" data-go="visit" aria-label="Tea Biscuit, for families helping their aging parents. Back to the top.">__MARK__<span class="bt"><span class="bn">Tea Biscuit</span><span class="tg">For families helping their aging parents</span></span></a>
@@ -272,6 +276,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   </nav>
 </header>
 
+<main id="main" tabindex="-1">
 <!-- CHAPTER 1: THE VISIT -->
 <section class="scene" id="visit">
   <div class="cover">
@@ -303,7 +308,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   <div class="lead">
     <div>
       <h1>The doctor's plan done, with time for tea.</h1>
-      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
+      <p class="sub">Your parent records the doctor's visit, with the doctor's OK. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
     </div>
     <a href="#plan" data-go="plan">See the plan ↓</a>
   </div>
@@ -327,7 +332,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
             <div class="todo"><div><strong>Get fasting blood work</strong><span>In the next two weeks.</span></div><button type="button" class="act" data-task="blood">Book online</button></div>
             <div class="todo"><div><strong>Book a hearing test</strong><span>Before talking about hearing aids.</span></div><button type="button" class="act" data-task="hearing">Call</button></div>
             <div class="sec">Done at the visit</div>
-            <div class="did"><span>✓ Flu shot given</span><span>✓ Blood pressure still high. Started Ramipril 10 mg by mouth, once a day.</span><span>✓ Memory clinic referral sent. They will call you.</span></div>
+            <div class="did"><span>✓ Flu shot given</span><span>✓ Blood pressure still high. Started amlodipine 5 mg, once a day.</span><span>✓ Memory clinic referral sent. They will call you.</span></div>
           </div>
           <div class="plan detail" data-detail hidden>
             <button type="button" class="backlink" data-back>‹ Margaret's plan</button>
@@ -353,7 +358,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
     <article class="card first">
       <p class="eyebrow">For adult children and family caregivers</p>
       <h2>Know what the doctor said, and get it done.</h2>
-      <p>Your parent presses one button at the doctor's visit. Tea Biscuit turns the visit into a clear plan on your phone, with the reason for each step. Then it helps you finish that plan in one sitting.</p>
+      <p>Your parent records the doctor's visit, with the doctor's OK. Tea Biscuit turns the visit into a clear plan on your phone, with the reason for each step. Then it helps you finish that plan in one sitting.</p>
       <p class="founder">Built by a family physician, for families without a doctor in the family.</p>
     </article>
 
@@ -365,7 +370,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
     <article class="card">
       <h2>What you get</h2>
       <ul class="ticks">
-        <li><span>Your parent presses one button at the visit. Nobody has to take notes.</span></li>
+        <li><span>Your parent records the visit. Nobody has to take notes.</span></li>
         <li><span>You both get a plan with the reason for each step, in plain words.</span></li>
         <li><span>One sitting to make every call, with the numbers, scripts and forms ready.</span></li>
         <li><span>Tell us what matters to you. We find the services that fit.</span></li>
@@ -403,6 +408,8 @@ button.send[disabled] { opacity: .6; cursor: default; }
     </footer>
   </div>
 </section>
+
+</main>
 
 <template id="tpl-family">
   <h2>Join the waiting list</h2>
@@ -474,8 +481,12 @@ __VISIT__
 
   // record screen: the green button fades to the finished plan
   var ph = document.querySelector('.phone1');
-  ph.querySelector('[data-rec]').addEventListener('click', function () { ph.setAttribute('data-state', '3'); });
-  ph.querySelector('[data-again]').addEventListener('click', function () { ph.setAttribute('data-state', '1'); });
+  ph.querySelector('[data-rec]').addEventListener('click', function () {
+    ph.setAttribute('data-state', '3');
+    // F25: keyboard focus moves to the result, not to the page body.
+    setTimeout(function () { var n = ph.querySelector('.s3 .next'); if (n) n.focus(); }, 50);
+  });
+  ph.querySelector('[data-again]').addEventListener('click', function () { ph.setAttribute('data-state', '1'); setTimeout(function () { ph.querySelector('[data-rec]').focus(); }, 50); });
 
   // plan phone: an action opens example details for that step; "mark" returns to the list with the step done
   var TASKS = {
@@ -530,7 +541,7 @@ __SEND__
 </html>
 '''
 def build(kind):
-    s=PAGE.replace('__HEAD__',HEAD_SITE if kind=='site' else HEAD_MOCK).replace('__MARK__',MARK).replace('__KEY__',KEY if kind=='site' else 'mock')
+    s=PAGE.replace('__HEAD__',HEAD_SITE if kind=='site' else HEAD_MOCK).replace('__MARK__',MARK).replace('__KEY__',KEY if kind=='site' else 'mock').replace('__FONTS__','/fonts' if kind=='site' else '../../../fonts')
     s=s.replace('__SEND__',SEND_SITE if kind=='site' else SEND_MOCK)
     s=s.replace('__VISIT__',VISIT_SITE if kind=='site' else '')
     return s
