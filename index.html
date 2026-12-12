@@ -17,9 +17,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>Tea Biscuit: the doctor's plan done, with time for tea</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&display=swap">
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Layout: two full-screen photo chapters. 1 "The visit": the photo, the brand bar, and a working record screen on the phone. 2 "The plan": the kitchen photo stays still while a column of text cards scrolls over it. Single look by choice (brand: dark mode later). */
 :root {
@@ -267,7 +266,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
   <div class="lead">
     <div>
       <h1>The doctor's plan done, with time for tea.</h1>
-      <p class="sub">Your parent presses one button at the doctor's visit. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
+      <p class="sub">Your parent records the doctor's visit, with the doctor's OK. You get a clear plan on your phone, and you finish it together. <span class="try">Try it: press the button.</span></p>
     </div>
     <a href="#plan" data-go="plan">See the plan ↓</a>
   </div>
@@ -317,7 +316,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
     <article class="card first">
       <p class="eyebrow">For adult children and family caregivers</p>
       <h2>Know what the doctor said, and get it done.</h2>
-      <p>Your parent presses one button at the doctor's visit. Tea Biscuit turns the visit into a clear plan on your phone, with the reason for each step. Then it helps you finish that plan in one sitting.</p>
+      <p>Your parent records the doctor's visit, with the doctor's OK. Tea Biscuit turns the visit into a clear plan on your phone, with the reason for each step. Then it helps you finish that plan in one sitting.</p>
       <p class="founder">Built by a family physician, for families without a doctor in the family.</p>
     </article>
 
@@ -329,7 +328,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
     <article class="card">
       <h2>What you get</h2>
       <ul class="ticks">
-        <li><span>Your parent presses one button at the visit. Nobody has to take notes.</span></li>
+        <li><span>Your parent records the visit. Nobody has to take notes.</span></li>
         <li><span>You both get a plan with the reason for each step, in plain words.</span></li>
         <li><span>One sitting to make every call, with the numbers, scripts and forms ready.</span></li>
         <li><span>Tell us what matters to you. We find the services that fit.</span></li>
@@ -367,6 +366,7 @@ button.send[disabled] { opacity: .6; cursor: default; }
     </footer>
   </div>
 </section>
+
 </main>
 
 <template id="tpl-family">
